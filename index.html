@@ -3,292 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ma Journée en Anglais - Louise</title>
+    <title>Espace Apprentissage | Louise</title>
     <style>
         :root {
-            --ios-blue: #007aff;
-            --ios-green: #34c759;
-            --ios-red: #ff3b30;
-            --ios-bg: #f2f2f7;
-            --white: #ffffff;
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
         }
-
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--ios-bg);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
             margin: 0;
-            padding: 20px;
             display: flex;
             justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
-
-        .card {
-            background: var(--white);
-            max-width: 450px;
-            width: 100%;
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        .container {
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            padding: 20px;
         }
-
-        .progress-container {
-            height: 4px;
-            background: #e5e5ea;
-            border-radius: 2px;
-            margin-bottom: 25px;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: var(--ios-blue);
-            width: 0%;
-            transition: 0.4s;
-        }
-
-        .step { display: none; }
-        .step.active { display: block; animation: fadeIn 0.4s; }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        h1 { font-size: 1.4rem; margin-bottom: 10px; text-align: center; }
-        p.context { color: #8e8e93; font-size: 0.9rem; text-align: center; margin-bottom: 20px; }
-
-        .option {
-            background: #f2f2f7;
-            padding: 15px;
-            border-radius: 12px;
+        h1 {
+            font-size: 2.5rem;
             margin-bottom: 10px;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: 0.3s;
-            font-weight: 500;
+            color: var(--primary);
         }
-
-        .option.correct { background: #e2f9e1; border-color: var(--ios-green); }
-        .option.wrong { background: #ffebeb; border-color: var(--ios-red); }
-        .option.disabled { pointer-events: none; }
-
-        .feedback {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            display: none;
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
         }
-
-        .btn-next {
-            background: var(--ios-blue);
-            color: white;
-            border: none;
-            padding: 16px;
-            border-radius: 14px;
-            width: 100%;
-            font-weight: 600;
-            margin-top: 20px;
-            display: none;
-            cursor: pointer;
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
         }
-
-        textarea {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #d1d1d6;
-            border-radius: 12px;
-            box-sizing: border-box;
-            font-size: 1rem;
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-top: 5px solid transparent;
         }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .card.main { border-top-color: var(--secondary); }
+        .card.today { border-top-color: var(--accent); }
 
-        #summary-text {
-            background: #f2f2f7;
-            padding: 15px;
-            border-radius: 12px;
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .card h2 {
+            margin: 10px 0;
+            font-size: 1.4rem;
+        }
+        .card p {
+            color: #636e72;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        footer {
+            margin-top: 50px;
             font-size: 0.85rem;
-            display: none;
-            white-space: pre-wrap;
+            color: #bdc3c7;
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="progress-container"><div class="progress-bar" id="progress"></div></div>
+<div class="container">
+    <header>
+        <h1>Study Portal</h1>
+        <p class="subtitle">Welcome on your own learning platform built especially for you, Louise.</p>
+    </header>
 
-    <div class="step active" id="step0">
-        <h1>Hi Louise! 🇬🇧</h1>
-        <p class="context">Raconte-moi ta journée type pour que je puisse évaluer ton niveau et tes besoins.</p>
-        <label style="font-weight: 600;">Tes objectifs en anglais ?</label><br><br>
-        <textarea id="goals" rows="3" placeholder="Ex: Mieux parler au restau, voyager..."></textarea>
-        <button class="btn-next" style="display:block;" onclick="nextStep()">Commencer la journée →</button>
+    <div class="grid">
+        <!-- Lien vers la page principale de pratique -->
+        <a href="wednesday-2026-04-29.html" class="card main">
+            <div class="icon">📚</div>
+            <h2>First Contact</h2>
+            <p>Introduction test.</p>
+        </a>
+
+        <!-- Lien vers la nouvelle page (à nommer session-motivation.html par exemple) -->
+        <a href="tuesday-2026-05-12.html" class="card today">
+            <div class="icon">🔥</div>
+            <h2>Motivation</h2>
+            <p>Tips and tricks to improve your life.</p>
+        </a>
     </div>
 
-    <div id="quiz-area"></div>
-
-    <div class="step" id="step-final">
-        <h1>Journée terminée ! ✅</h1>
-        <p class="context">Copie ton bilan et envoie-le moi par iMessage.</p>
-        <div id="summary-text"></div>
-        <button class="btn-next" style="display:block;" onclick="copyToClipboard()">Copier pour iMessage 📋</button>
-    </div>
+    <footer>
+        Made with love and AI. By Laurent Garnier
+    </footer>
 </div>
-
-<script>
-    const questions = [
-        {
-            title: "7:00 AM - Le Réveil ⏰",
-            context: "Tu ouvres les yeux. Comment dis-tu que tu te lèves ?",
-            options: ["I wake up at 7.", "I sleep at 7.", "I stand up at 7."],
-            correct: 0,
-            explain: "WAKE UP = se réveiller. SLEEP = dormir. STAND UP = se mettre debout (quand on est déjà réveillé)."
-        },
-        {
-            title: "7:15 AM - La Douche 🚿",
-            context: "Tu vas dans la salle de bain.",
-            options: ["I make a shower.", "I take a shower.", "I do a shower."],
-            correct: 1,
-            explain: "En anglais, on utilise le verbe TAKE pour la douche ou le bain."
-        },
-        {
-            title: "7:45 AM - Le Petit Déj ☕",
-            context: "Tu es à table.",
-            options: ["I eat a coffee.", "I'm having breakfast.", "I breakfast."],
-            correct: 1,
-            explain: "HAVE BREAKFAST est l'expression correcte pour 'prendre le petit déjeuner'."
-        },
-        {
-            title: "8:15 AM - Le Transport 🚗",
-            context: "Tu montes dans ta voiture.",
-            options: ["I drive to work.", "I ride to work.", "I go with car."],
-            correct: 0,
-            explain: "DRIVE = conduire. RIDE est utilisé pour les vélos ou les motos."
-        },
-        {
-            title: "9:00 AM - L'École 📚",
-            context: "Tu arrives à tes cours.",
-            options: ["I am late for class.", "I have late.", "I am lately."],
-            correct: 0,
-            explain: "On dit TO BE LATE (être en retard). On n'utilise pas le verbe avoir."
-        },
-        {
-            title: "12:30 PM - Au Resto 🍴",
-            context: "Un client arrive. Tu l'accueilles.",
-            options: ["How many people?", "How much people?", "Who are you?"],
-            correct: 0,
-            explain: "PEOPLE est dénombrable, donc on utilise HOW MANY."
-        },
-        {
-            title: "6:00 PM - Fin de journée 🍺",
-            context: "Tu as fini ton service.",
-            options: ["I am exhausting.", "I am exhausted.", "I have tired."],
-            correct: 1,
-            explain: "EXHAUSTED = je suis épuisée. EXHAUSTING = quelque chose qui fatigue (le travail est fatiguant)."
-        },
-        {
-            title: "8:00 PM - Repas de Famille 🏠",
-            context: "Tu es avec tes parents.",
-            options: ["We talk about our day.", "We tell about our day.", "We discuss to our day."],
-            correct: 0,
-            explain: "TALK ABOUT = parler de quelque chose."
-        },
-        {
-            title: "11:00 PM - Sommeil 😴",
-            context: "Il est l'heure d'aller au lit.",
-            options: ["I'm going to sleep.", "I'm going at sleep.", "I go to bed."],
-            correct: 0,
-            explain: "GO TO SLEEP ou GO TO BED sont parfaits."
-        }
-    ];
-
-    let currentQ = 0;
-    let score = 0;
-
-    function nextStep() {
-        if (currentQ < questions.length) {
-            renderQuestion();
-        } else {
-            showFinal();
-        }
-    }
-
-    function renderQuestion() {
-        const q = questions[currentQ];
-        const stepHtml = `
-            <div class="step active">
-                <h1>${q.title}</h1>
-                <p class="context">${q.context}</p>
-                <div id="options-container">
-                    ${q.options.map((opt, i) => `<div class="option" onclick="checkAnswer(${i})">${opt}</div>`).join('')}
-                </div>
-                <div id="feedback" class="feedback"></div>
-                <button id="next-btn" class="btn-next" onclick="advance()">Suivant →</button>
-            </div>
-        `;
-        document.getElementById('step0').classList.remove('active');
-        document.getElementById('quiz-area').innerHTML = stepHtml;
-        updateProgress();
-    }
-
-    function checkAnswer(index) {
-        const q = questions[currentQ];
-        const options = document.querySelectorAll('.option');
-        const feedback = document.getElementById('feedback');
-        const nextBtn = document.getElementById('next-btn');
-
-        options.forEach(opt => opt.classList.add('disabled'));
-
-        if (index === q.correct) {
-            options[index].classList.add('correct');
-            feedback.innerHTML = "✅ <b>Correct !</b> " + q.explain;
-            feedback.style.background = "#e2f9e1";
-            feedback.style.color = "#1e4620";
-            score++;
-        } else {
-            options[index].classList.add('wrong');
-            options[q.correct].classList.add('correct');
-            feedback.innerHTML = "❌ <b>Oups...</b> " + q.explain;
-            feedback.style.background = "#ffebeb";
-            feedback.style.color = "#822727";
-        }
-        feedback.style.display = "block";
-        nextBtn.style.display = "block";
-    }
-
-    function advance() {
-        currentQ++;
-        if (currentQ < questions.length) {
-            renderQuestion();
-        } else {
-            showFinal();
-        }
-    }
-
-    function updateProgress() {
-        const percent = (currentQ / questions.length) * 100;
-        document.getElementById('progress').style.width = percent + "%";
-    }
-
-    function showFinal() {
-        document.getElementById('quiz-area').innerHTML = "";
-        document.getElementById('step-final').classList.add('active');
-        document.getElementById('progress').style.width = "100%";
-
-        const goals = document.getElementById('goals').value || "Non précisé";
-        const summary = `🇬🇧 *BILAN LOUISE - JOURNÉE TYPE*\n\n` +
-                        `🎯 *OBJECTIFS* : ${goals}\n\n` +
-                        `📊 *TEST SCORE* : ${score}/${questions.length}\n` +
-                        `💡 *NIVEAU* : ${score > 6 ? 'Intermédiaire' : 'Débutant'}\n\n` +
-                        `🚀 *READY TO LEARN!*`;
-        
-        document.getElementById('summary-text').innerText = summary;
-        document.getElementById('summary-text').style.display = "block";
-    }
-
-    function copyToClipboard() {
-        const text = document.getElementById('summary-text').innerText;
-        navigator.clipboard.writeText(text).then(() => {
-            alert('Copié ! Tu n\'as plus qu\'à le coller dans iMessage.');
-        });
-    }
-</script>
 
 </body>
 </html>

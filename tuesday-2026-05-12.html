@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objectif Anglais : Louise</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #f9f9f9;
+            --success: #27ae60;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--primary);
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--light);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+        h1 { color: var(--secondary); margin-bottom: 10px; }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .quiz-section {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        .question-card { margin-bottom: 20px; display: none; }
+        .question-card.active { display: block; }
+        .options button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+        .options button:hover { background: #edf7ff; border-color: var(--secondary); }
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            font-weight: bold;
+        }
+        .correct { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .wrong { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        
+        .quotes-section { margin-top: 50px; }
+        .quote {
+            border-left: 4px solid var(--secondary);
+            padding-left: 20px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        .quote-author {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-style: normal;
+            color: var(--secondary);
+        }
+        .translation {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.95em;
+        }
+        #results-summary {
+            display: none;
+            padding: 20px;
+            background: #fff;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+        }
+        .error-item { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .btn-next {
+            background: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Hello Louise ! 👋</h1>
+        <p>Prête à booster ton anglais et ton cerveau ? Regarde la vidéo, puis teste-toi.</p>
+    </header>
+
+    <!-- Vidéo -->
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/j2lZd39nsiE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <!-- Quiz -->
+    <div class="quiz-section" id="quiz-container">
+        <h2 id="category-title">Quiz de compréhension</h2>
+        <div id="questions-wrapper">
+            <!-- Les questions seront injectées ici par JS -->
+        </div>
+        <div id="results-summary">
+            <h3>Résultats du Quiz 🏆</h3>
+            <p id="score-display"></p>
+            <div id="errors-list"></div>
+            <button class="btn-next" onclick="location.reload()">Recommencer le Quiz</button>
+        </div>
+    </div>
+
+    <!-- Citations -->
+    <div class="quotes-section">
+        <h2>Citations pour rester motivée</h2>
+        
+        <div class="quote">
+            “Much as we must keep returning to the gym and pushing weight against resistance in order to sustain or increase our physical strength, so we must persistently shed light on those aspects of ourselves that we prefer not to see in order to build our mental, emotional and spiritual capacity.”
+            <span class="translation">"Tout comme nous devons retourner à la salle de sport et soulever des poids contre la résistance pour maintenir ou accroître notre force physique, nous devons persister à mettre en lumière les aspects de nous-mêmes que nous préférons ne pas voir afin de renforcer notre capacité mentale, émotionnelle et spirituelle."</span>
+            <span class="quote-author">— Jim Loehr</span>
+        </div>
+
+        <div class="quote">
+            “The more you regularly experience gratitude, the more self-control you have in various areas of your life.”
+            <span class="translation">"Plus vous éprouvez régulièrement de la gratitude, plus vous avez de maîtrise de soi dans les différents domaines de votre vie."</span>
+            <span class="quote-author">— David DeSteno</span>
+        </div>
+
+        <div class="quote">
+            “The mark of a champion is the ability to win when things are not quite right — when you’re not playing well and your emotions are not the right ones.”
+            <span class="translation">"La marque d'un champion est la capacité à gagner quand les choses ne vont pas tout à fait bien — quand vous ne jouez pas bien et que vos émotions ne sont pas les bonnes."</span>
+            <span class="quote-author">— Carol Dweck</span>
+        </div>
+
+        <div class="quote">
+            “Planning a variance, make it concrete, black and white, and specify exactly when the variance will end.”
+            <span class="translation">"Lorsque vous planifiez une exception, rendez-la concrète, noir sur blanc, et précisez exactement quand elle prendra fin."</span>
+            <span class="quote-author">— Tynan</span>
+        </div>
+
+        <div class="quote">
+            “We shall sooner have the fowl by hatching the egg than by smashing it.”
+            <span class="translation">"Nous aurons plus vite l'oiseau en couvant l'œuf qu'en le brisant."</span>
+            <span class="quote-author">— Abraham Lincoln</span>
+        </div>
+
+        <div class="quote">
+            “The cost of a thing is the amount of what I call life which is required to be exchanged for it, immediately or in the long run.”
+            <span class="translation">"Le prix d'une chose est la quantité de ce que j'appelle la vie qu'il faut échanger contre elle, immédiatement ou à long terme."</span>
+            <span class="quote-author">— Henry David Thoreau</span>
+        </div>
+
+        <div class="quote">
+            “A different language is a different vision of life.”
+            <span class="translation">"Une langue différente est une vision différente de la vie."</span>
+            <span class="quote-author">— Federico Fellini</span>
+        </div>
+
+        <div class="quote">
+            “Language is the road map of a culture. It tells you where its people come from and where they are going.”
+            <span class="translation">"La langue est la carte routière d'une culture. Elle vous dit d'où viennent les gens et où ils vont."</span>
+            <span class="quote-author">— Rita Mae Brown</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // COMPRÉHENSION
+        { cat: "Compréhension", q: "Selon la vidéo, combien de temps faut-il pour appliquer ces astuces ?", options: ["15 secondes", "15 minutes", "1 heure", "15 jours"], correct: 0, explain: "La vidéo promet des résultats en 15 secondes seulement." },
+        { cat: "Compréhension", q: "Quel est l'objectif principal de ces exercices ?", options: ["Apprendre l'anglais", "Être plus heureux et efficace", "Mieux dormir", "Devenir un athlète"], correct: 1, explain: "Ces astuces visent à reprogrammer le cerveau pour le bonheur et la productivité." },
+        { cat: "Compréhension", q: "Le cerveau humain est naturellement programmé pour quoi ?", options: ["Le bonheur", "La créativité", "La survie et la détection du danger", "Le repos"], correct: 2, explain: "Notre cerveau a un biais de négativité pour assurer notre survie." },
+        { cat: "Compréhension", q: "Qu'est-ce que la 'neuroplasticité' ?", options: ["Une maladie", "La capacité du cerveau à changer", "Un type de plastique", "Une marque de vitamines"], correct: 1, explain: "Le cerveau est malléable et peut se réorganiser." },
+        { cat: "Compréhension", q: "Quel sentiment aide à réduire le stress instantanément ?", options: ["La colère", "La peur", "La gratitude", "L'ennui"], correct: 2, explain: "La gratitude active des zones de récompense dans le cerveau." },
+
+        // VOCABULAIRE
+        { cat: "Vocabulaire", q: "Que signifie 'Shed light on' ?", options: ["Éteindre la lumière", "Mettre en lumière / Éclaircir", "Cacher quelque chose", "Avoir peur du noir"], correct: 1, explain: "To shed light on means to make something clear or explain it." },
+        { cat: "Vocabulaire", q: "Dans la citation de Tynan, que signifie 'Resume' ?", options: ["Faire un résumé", "Arrêter", "Reprendre", "Vendre"], correct: 2, explain: "In English, 'to resume' means to start again after a break." },
+        { cat: "Vocabulaire", q: "Que signifie 'Capacity' ?", options: ["Capacité", "Casquette", "Camion", "Cadeau"], correct: 0, explain: "Capacity refers to the maximum amount that something can contain or produce." },
+        { cat: "Vocabulaire", q: "Synonyme de 'Strive' ?", options: ["Sleep", "Give up", "Struggle/Try hard", "Eat"], correct: 2, explain: "To strive is to make great efforts to achieve something." },
+        { cat: "Vocabulaire", q: "Que signifie 'Self-control' ?", options: ["Télécommande", "Maîtrise de soi", "Conduire seul", "Vérifier"], correct: 1, explain: "The ability to control oneself, in particular one's emotions and desires." },
+
+        // GRAMMAIRE
+        { cat: "Grammaire", q: "Complétez : 'The more you practice, ____ you learn.'", options: ["the more", "the most", "more", "much"], correct: 0, explain: "On utilise 'The more... the more...' pour exprimer une progression parallèle." },
+        { cat: "Grammaire", q: "Quelle est la forme correcte ?", options: ["Louise want to learn", "Louise wants to learn", "Louise wanting learn", "Louise want learning"], correct: 1, explain: "À la 3ème personne du singulier au présent, on ajoute un 's'." },
+        { cat: "Grammaire", q: "Choisissez la bonne préposition : 'I am good ___ English.'", options: ["in", "on", "at", "with"], correct: 2, explain: "On dit 'to be good at something'." },
+        { cat: "Grammaire", q: "Complétez : 'I ____ learning English for two years.'", options: ["am", "have been", "was", "has been"], correct: 1, explain: "Le Present Perfect Continuous exprime une action qui a commencé dans le passé et continue." },
+        { cat: "Grammaire", q: "Quel est le pluriel de 'Child' ?", options: ["Childs", "Childes", "Children", "Childrens"], correct: 2, explain: "Child est un pluriel irrégulier : children." },
+
+        // PRONONCIATION
+        { cat: "Prononciation", q: "Lequel de ces mots a un 'H' muet ?", options: ["House", "Happy", "Hour", "Home"], correct: 2, explain: "En anglais, on ne prononce pas le 'h' dans 'hour', 'honest', 'honor'." },
+        { cat: "Prononciation", q: "Comment prononce-t-on la fin de 'Laughed' ?", options: ["/ed/", "/d/", "/t/", "/id/"], correct: 2, explain: "Après un son sourd comme 'gh' (f), le 'ed' se prononce /t/." },
+        { cat: "Prononciation", q: "Où est l'accent tonique dans 'Capacity' ?", options: ["Ca-pacity", "ca-PA-city", "capaci-TY", "Aucun"], correct: 1, explain: "L'accent tonique est sur la deuxième syllabe." },
+        { cat: "Prononciation", q: "Le mot 'Gym' se prononce comme :", options: ["Guim", "Jim", "Gaïm", "Gume"], correct: 1, explain: "Le 'G' devant un 'y' est souvent doux (comme J)." },
+        { cat: "Prononciation", q: "Comment prononce-t-on 'Schedule' (UK) ?", options: ["Skédul", "Chédul", "Sédul", "Skédul-é"], correct: 1, explain: "En anglais britannique, on dit souvent 'shéd-yool'." }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let errors = [];
+
+    function renderQuestion() {
+        if (currentIdx >= questions.length) {
+            showSummary();
+            return;
+        }
+
+        const qData = questions[currentIdx];
+        document.getElementById('category-title').innerText = `Catégorie : ${qData.cat} (${currentIdx + 1}/${questions.length})`;
+        
+        const wrapper = document.getElementById('questions-wrapper');
+        wrapper.innerHTML = `
+            <div class="question-card active">
+                <p><strong>${qData.q}</strong></p>
+                <div class="options">
+                    ${qData.options.map((opt, i) => `<button onclick="handleAnswer(${i})">${opt}</button>`).join('')}
+                </div>
+                <div id="feedback" class="explanation"></div>
+                <button id="next-btn" class="btn-next" style="display:none;" onclick="nextQuestion()">Question suivante</button>
+            </div>
+        `;
+    }
+
+    function handleAnswer(choice) {
+        const qData = questions[currentIdx];
+        const feedback = document.getElementById('feedback');
+        const buttons = document.querySelectorAll('.options button');
+        
+        buttons.forEach(btn => btn.disabled = true);
+        feedback.style.display = 'block';
+
+        if (choice === qData.correct) {
+            score++;
+            feedback.innerText = "Correct ! " + qData.explain;
+            feedback.className = "explanation correct";
+        } else {
+            errors.push({ q: qData.q, correct: qData.options[qData.correct], your: qData.options[choice], explanation: qData.explain });
+            feedback.innerText = "Oups... La bonne réponse était : " + qData.options[qData.correct] + ". " + qData.explain;
+            feedback.className = "explanation wrong";
+        }
+        document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        renderQuestion();
+    }
+
+    function showSummary() {
+        document.getElementById('questions-wrapper').style.display = 'none';
+        document.getElementById('category-title').style.display = 'none';
+        const summary = document.getElementById('results-summary');
+        summary.style.display = 'block';
+        
+        document.getElementById('score-display').innerText = `Ton score : ${score} / ${questions.length}`;
+        
+        const errorsList = document.getElementById('errors-list');
+        if (errors.length > 0) {
+            errorsList.innerHTML = "<h4>Récapitulatif des points à revoir :</h4>" + errors.map(e => `
+                <div class="error-item">
+                    <p>❌ <strong>${e.q}</strong><br>
+                    Ta réponse : <span style="color:red">${e.your}</span> | 
+                    Correct : <span style="color:green">${e.correct}</span><br>
+                    <small><em>${e.explanation}</em></small></p>
+                </div>
+            `).join('');
+        } else {
+            errorsList.innerHTML = "<p>Parfait ! Aucune erreur. Louise, tu es une championne ! 🌟</p>";
+        }
+    }
+
+    renderQuestion();
+</script>
+
+</body>
+</html>
